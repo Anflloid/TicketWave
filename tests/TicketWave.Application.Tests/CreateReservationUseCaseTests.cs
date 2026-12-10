@@ -1,7 +1,8 @@
 using Moq;
-using TicketWave.Application;
+using TicketWave.Application.Events;
 using TicketWave.Application.Reservations;
 using TicketWave.Domain;
+using TicketWave.Events;
 using Xunit;
 
 namespace TicketWave.Application.Tests;
@@ -12,14 +13,14 @@ public class CreateReservationUseCaseTests
     private static readonly Guid UserId = Guid.Parse("a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d");
     private static readonly DateTimeOffset Now = new(2026, 11, 20, 10, 0, 0, TimeSpan.Zero);
 
-    // дублери портів замість справжнього сховища і SignalR
+    // дублери портів замість справжнього сховища і шини подій
     private readonly Mock<IEventSeatRepository> _seats = new();
     private readonly Mock<IReservationRepository> _reservations = new();
-    private readonly Mock<ISeatNotifier> _notifier = new();
+    private readonly Mock<IEventPublisher> _events = new();
 
     // SUT - справжній сценарій, у конструктор якого передані дублери
     private CreateReservationUseCase CreateSut() =>
-        new(_seats.Object, _reservations.Object, _notifier.Object, new FixedTimeProvider(Now));
+        new(_seats.Object, _reservations.Object, _events.Object, new FixedTimeProvider(Now));
 
     [Fact]
     public async Task Execute_FreeSeats_ReservesAndSavesThroughRepository()
@@ -37,8 +38,10 @@ public class CreateReservationUseCaseTests
         _reservations.Verify(r => r.SaveAsync(
             It.Is<Reservation>(x => x.Id == result.ReservationId && x.Seats.Count == 2),
             It.IsAny<CancellationToken>()), Times.Once);
-        _notifier.Verify(n => n.SeatsChangedAsync(EventId, It.IsAny<IReadOnlyCollection<Guid>>(),
-            SeatStatus.Reserved, It.IsAny<CancellationToken>()), Times.Once);
+        _events.Verify(p => p.PublishAsync(
+            It.Is<SeatsReservedEvent>(e => e.ReservationId == result.ReservationId && e.SeatIds.Count == 2
+                                           && e.ConcertId == EventId && e.OccurredAt == Now),
+            It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -55,12 +58,12 @@ public class CreateReservationUseCaseTests
         Assert.Contains("не більше 4", ex.Message);
         _reservations.Verify(r => r.SaveAsync(It.IsAny<Reservation>(), It.IsAny<CancellationToken>()),
             Times.Never);
-        _notifier.Verify(n => n.SeatsChangedAsync(It.IsAny<Guid>(), It.IsAny<IReadOnlyCollection<Guid>>(),
-            It.IsAny<SeatStatus>(), It.IsAny<CancellationToken>()), Times.Never);
+        _events.Verify(p => p.PublishAsync(It.IsAny<SeatsReservedEvent>(), It.IsAny<CancellationToken>()),
+            Times.Never);
     }
 
     [Fact]
-    public async Task Execute_RepositoryFails_ErrorReachesUseCase_AndNoNotificationIsSent()
+    public async Task Execute_RepositoryFails_ErrorReachesUseCase_AndNoEventIsPublished()
     {
         var seat12 = FreeSeat(12);
         GivenSeats(seat12);
@@ -73,8 +76,8 @@ public class CreateReservationUseCaseTests
             () => CreateSut().ExecuteAsync(Command(seat12)));
 
         Assert.Equal("Storage unavailable", ex.Message);
-        _notifier.Verify(n => n.SeatsChangedAsync(It.IsAny<Guid>(), It.IsAny<IReadOnlyCollection<Guid>>(),
-            It.IsAny<SeatStatus>(), It.IsAny<CancellationToken>()), Times.Never);
+        _events.Verify(p => p.PublishAsync(It.IsAny<SeatsReservedEvent>(), It.IsAny<CancellationToken>()),
+            Times.Never);
     }
 
     [Fact]

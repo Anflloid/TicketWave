@@ -22,6 +22,7 @@ TicketWave - це вебплатформа, де можна купити кви�
 | `lr2` | C4 Model, UML | `diagrams/*.puml`, `docs/images/`, `docs/architecture_diagrams_report.md` |
 | `lr3` | OpenAPI 3.0, gRPC Proto3 | `api/openapi.yaml`, `api/service.proto`, `src/TicketWave.Contracts/`, `docs/api_specification_report.md` |
 | `lr4` | Clean Architecture, DI | `src/Domain`, `src/Application`, `src/Infrastructure`, `src/WebAPI`, `tests/`, `docs/clean_architecture_report.md` |
+| `lr5` | Event-Driven Architecture | `src/Events`, `src/Messaging`, `src/Demo`, `docs/event_driven_report.md`, `docs/event_demo.log` |
 
 ## Структура репозиторію
 
@@ -35,9 +36,12 @@ TicketWave/
 ├── TicketWave.sln                     # Рішення з усіма .NET-проєктами
 ├── src/
 │   ├── Domain/                        # Сутності, value objects, порти репозиторіїв (ЛР4)
-│   ├── Application/                   # Сценарій CreateReservationUseCase, DTO (ЛР4)
-│   ├── Infrastructure/                # Адаптери: сховище в пам'яті, notifier (ЛР4)
-│   ├── WebAPI/                        # Program.cs: композиційний корінь, ендпоінт (ЛР4)
+│   ├── Events/                        # Класи подій (ЛР5)
+│   ├── Application/                   # Сценарії, порти, споживачі подій (ЛР4, ЛР5)
+│   ├── Infrastructure/                # Адаптери: сховище, статистика, пошта, оброблені події
+│   ├── Messaging/                     # In-memory шина подій і диспетчер (ЛР5)
+│   ├── WebAPI/                        # Program.cs: композиційний корінь, ендпоінти
+│   ├── Demo/                          # Консольна демонстрація подій (ЛР5)
 │   └── TicketWave.Contracts/          # .NET-проєкт, генерує gRPC-стаби з api/service.proto
 │       └── Generated/                 # Згенеровані Service.cs і ServiceGrpc.cs
 ├── tests/
@@ -60,6 +64,8 @@ TicketWave/
     ├── architecture_diagrams_report.md # Звіт ЛР2 з усіма діаграмами
     ├── api_specification_report.md    # Звіт ЛР3
     ├── clean_architecture_report.md   # Звіт ЛР4
+    ├── event_driven_report.md         # Звіт ЛР5
+    ├── event_demo.log                 # Лог демонстрації подій (ЛР5)
     ├── dependency_check.log           # Вивід dotnet list reference (ЛР4)
     ├── test_run.log                   # Лог прогону тестів (ЛР4)
     ├── images/                     # PNG діаграм (ЛР2) і скріншоти (images/lr3/)

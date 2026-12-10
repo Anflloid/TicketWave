@@ -12,6 +12,8 @@
     <ProjectReference Include="..\Application\TicketWave.Application.csproj" />
     <ProjectReference Include="..\Infrastructure\TicketWave.Infrastructure.csproj" />
     <ProjectReference Include="..\Domain\TicketWave.Domain.csproj" />
+    <ProjectReference Include="..\Events\TicketWave.Events.csproj" />
+    <ProjectReference Include="..\Messaging\TicketWave.Messaging.csproj" />
   </ItemGroup>
 
 </Project>

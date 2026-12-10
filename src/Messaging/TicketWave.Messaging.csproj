@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Транспорт подій: in-memory шина. Знає Application (порти) і класи подій. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>TicketWave.Messaging</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BackgroundService, ILogger, DI -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Application\TicketWave.Application.csproj" />
+    <ProjectReference Include="..\Events\TicketWave.Events.csproj" />
+  </ItemGroup>
+
+</Project>

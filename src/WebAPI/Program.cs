@@ -1,8 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using TicketWave.Application;
+using TicketWave.Application.Events;
+using TicketWave.Application.Events.Handlers;
 using TicketWave.Application.Reservations;
 using TicketWave.Domain;
+using TicketWave.Events;
 using TicketWave.Infrastructure;
+using TicketWave.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,13 +28,41 @@ builder.Services.AddScoped<IEventSeatRepository, InMemoryEventSeatRepository>();
 builder.Services.AddScoped<IReservationRepository, InMemoryReservationRepository>();
 
 // Transient: не має стану між викликами і дешевий у створенні, тому новий на кожне вирішення.
+// З ЛР5 його викликає не сценарій, а споживачі подій.
 builder.Services.AddTransient<ISeatNotifier, ConsoleSeatNotifier>();
 
 // Scoped: сценарій живе в межах запиту разом зі своїми Scoped-репозиторіями.
 // Singleton заборонений: це captive dependency, .NET у Development впаде на старті.
 builder.Services.AddScoped<CreateReservationUseCase>();
+builder.Services.AddScoped<CancelReservationUseCase>();
+
+// ----- події (ЛР5) -----
+
+// Singleton: шина тримає канал і список підписок, вона одна на весь процес.
+// Сценарій бачить її тільки як порт IEventPublisher.
+builder.Services.AddSingleton<InMemoryEventBus>();
+builder.Services.AddSingleton<IEventBus>(sp => sp.GetRequiredService<InMemoryEventBus>());
+builder.Services.AddSingleton<IEventPublisher>(sp => sp.GetRequiredService<InMemoryEventBus>());
+
+// Фоновий диспетчер, який доставляє події споживачам.
+builder.Services.AddHostedService<EventDispatcher>();
+
+// Singleton: сховище оброблених EventId і статистика мають жити весь час роботи процесу.
+builder.Services.AddSingleton<IProcessedEventStore, InMemoryProcessedEventStore>();
+builder.Services.AddSingleton<ISalesStatisticsStore, InMemorySalesStatistics>();
+
+// Transient: без стану, як і ConsoleSeatNotifier.
+builder.Services.AddTransient<IEmailSender, LoggingEmailSender>();
 
 var app = builder.Build();
+
+// Підписки. Новий споживач = новий клас + один рядок тут, сценарій видавця не змінюється.
+var bus = app.Services.GetRequiredService<IEventBus>();
+bus.Subscribe<SeatsReservedEvent, SalesStatisticsHandler>();
+bus.Subscribe<SeatsReservedEvent, ReservationEmailHandler>();
+bus.Subscribe<SeatsReservedEvent, SeatMapReservedHandler>();
+bus.Subscribe<ReservationCancelledEvent, SalesStatisticsCancelledHandler>();
+bus.Subscribe<ReservationCancelledEvent, SeatMapCancelledHandler>();
 
 // ===================== Ендпоінти =====================
 // Контролер тільки перекладає запит у команду, викликає сценарій і перекладає результат у відповідь.
@@ -61,6 +93,27 @@ app.MapPost("/reservations", async (CreateReservationRequest request, HttpContex
     catch (NotFoundException ex)
     {
         return Problem(http, 404, "Not found", ex.Message, "not-found");
+    }
+});
+
+app.MapDelete("/reservations/{reservationId:guid}", async (Guid reservationId, HttpContext http,
+    CancelReservationUseCase useCase, CancellationToken ct) =>
+{
+    if (!Guid.TryParse(http.Request.Headers["X-User-Id"].ToString(), out var userId))
+        return Problem(http, 401, "Unauthorized", "Не передано або неправильний заголовок X-User-Id.", "unauthorized");
+
+    try
+    {
+        await useCase.ExecuteAsync(reservationId, userId, ct);
+        return Results.NoContent();
+    }
+    catch (NotFoundException ex)
+    {
+        return Problem(http, 404, "Not found", ex.Message, "not-found");
+    }
+    catch (DomainException ex)
+    {
+        return Problem(http, 422, "Business rule violated", ex.Message, "business-rule");
     }
 });
 

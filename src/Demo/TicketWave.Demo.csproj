@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Консольна демонстрація ЛР5: публікація, два і більше споживачів, дублікат, падіння споживача. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>TicketWave.Demo</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Host, DI, консольний лог -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Application\TicketWave.Application.csproj" />
+    <ProjectReference Include="..\Infrastructure\TicketWave.Infrastructure.csproj" />
+    <ProjectReference Include="..\Messaging\TicketWave.Messaging.csproj" />
+    <ProjectReference Include="..\Events\TicketWave.Events.csproj" />
+    <ProjectReference Include="..\Domain\TicketWave.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

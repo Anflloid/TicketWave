@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Application знає лише Domain. -->
+  <!-- Application знає лише Domain і класи подій. Ні шини, ні брокера тут немає. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Domain\TicketWave.Domain.csproj" />
+    <ProjectReference Include="..\Events\TicketWave.Events.csproj" />
   </ItemGroup>
 
 </Project>
