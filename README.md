@@ -23,6 +23,7 @@ TicketWave - це вебплатформа, де можна купити кви�
 | `lr3` | OpenAPI 3.0, gRPC Proto3 | `api/openapi.yaml`, `api/service.proto`, `src/TicketWave.Contracts/`, `docs/api_specification_report.md` |
 | `lr4` | Clean Architecture, DI | `src/Domain`, `src/Application`, `src/Infrastructure`, `src/WebAPI`, `tests/`, `docs/clean_architecture_report.md` |
 | `lr5` | Event-Driven Architecture | `src/Events`, `src/Messaging`, `src/Demo`, `docs/event_driven_report.md`, `docs/event_demo.log` |
+| `lr6` | Deployment, ADD, захист | `Architectural_Design_Document_ADD.md`, `Architecture_Presentation.pdf`, `docker-compose.yml`, `docs/diagrams/deployment.puml`, `docs/adrs/0004-deployment-topology.md` |
 
 ## Структура репозиторію
 
@@ -33,6 +34,10 @@ TicketWave/
 ├── api/                               # Контракти API (ЛР3)
 │   ├── openapi.yaml                   # Публічний REST API, OpenAPI 3.0.3
 │   └── service.proto                  # Внутрішній gRPC API, proto3
+├── Architectural_Design_Document_ADD.md # Підсумковий документ ADD за arc42 (ЛР6)
+├── Architecture_Presentation.pdf      # Презентація до захисту (ЛР6)
+├── docker-compose.yml                 # Розгортання: backend-api, event-demo (ЛР6)
+├── Dockerfile                         # Образи backend-api і event-demo (ЛР6)
 ├── TicketWave.sln                     # Рішення з усіма .NET-проєктами
 ├── src/
 │   ├── Domain/                        # Сутності, value objects, порти репозиторіїв (ЛР4)
@@ -84,9 +89,13 @@ TicketWave/
     │   ├── sequence_booking_payment.png
     │   ├── sequence_queue_seatmap.png
     │   └── state_event_seat.png
+    ├── diagrams/                      # Діаграма розгортання (ЛР6)
+    │   ├── deployment.puml
+    │   └── deployment.png
     └── adrs/
         ├── 0001-architectural-style.md
         ├── 0002-database-strategy.md
-        └── 0003-security-framework.md
+        ├── 0003-security-framework.md
+        └── 0004-deployment-topology.md
  
 ```

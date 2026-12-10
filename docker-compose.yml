@@ -1,0 +1,33 @@
+# Розгортання TicketWave (ЛР6). Запуск: docker compose up --build
+# Демонстрація подій окремо: docker compose --profile demo run --rm event-demo
+name: ticketwave
+
+services:
+  # Backend API: модульний моноліт (ASP.NET Core, .NET 10).
+  # Усередині процесу: модулі Booking, in-memory сховище, in-memory шина подій і її споживачі.
+  backend-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api
+    image: ticketwave-backend-api:1.0
+    container_name: ticketwave-backend-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Logging__Console__FormatterName: simple
+      Logging__Console__FormatterOptions__SingleLine: "true"
+      Logging__Console__FormatterOptions__TimestampFormat: "HH:mm:ss.fff "
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  # Консольний сценарій ЛР5: публікація, дублікат, падіння споживача.
+  # Запускається тільки з профілем demo.
+  event-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: demo
+    image: ticketwave-event-demo:1.0
+    container_name: ticketwave-event-demo
+    profiles: ["demo"]

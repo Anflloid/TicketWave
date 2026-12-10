@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/TestResults/
+.git/
+.vs/
+.vscode/
+.idea/
+docs/
+diagrams/
+postman/
+benchmark/
+*.md

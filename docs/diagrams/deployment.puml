@@ -1,0 +1,45 @@
+@startuml
+skinparam dpi 130
+skinparam defaultFontName "DejaVu Sans"
+title TicketWave - UML Deployment Diagram (docker compose)
+
+node "Клієнт\n(ноутбук тестувальника)" <<device>> as client {
+  artifact "Postman / браузер" <<artifact>> as postman
+}
+
+node "Хост: ноутбук розробника або Cloud VM" <<device>> as host {
+  artifact "docker-compose.yml\nDockerfile" <<artifact>> as compose
+
+  node "Docker Engine" <<executionEnvironment>> as docker {
+
+    node "Контейнер backend-api\n(ASP.NET Core Runtime 10)" <<executionEnvironment>> as api {
+      artifact "образ ticketwave-backend-api:1.0" <<artifact>> as apiImage
+      artifact "TicketWave.WebAPI.dll" <<artifact>> as apiDll
+      artifact "TicketWave.Domain.dll\nTicketWave.Application.dll\nTicketWave.Events.dll\nTicketWave.Infrastructure.dll\nTicketWave.Messaging.dll" <<artifact>> as libs
+    }
+
+    node "Контейнер event-demo\n(profile demo, ASP.NET Core Runtime 10)" <<executionEnvironment>> as demo {
+      artifact "образ ticketwave-event-demo:1.0" <<artifact>> as demoImage
+      artifact "TicketWave.Demo.dll" <<artifact>> as demoDll
+    }
+  }
+}
+
+note bottom of api
+  В одному процесі:
+  InMemoryTicketStore (сховище),
+  InMemoryEventBus + EventDispatcher,
+  5 споживачів подій,
+  InMemoryProcessedEventStore
+end note
+
+node "Зовнішні системи (за межею TicketWave)" <<device>> as ext {
+  node "LiqPay" <<device>> as pay
+  node "SendGrid" <<device>> as mail
+}
+
+postman --> apiDll : HTTP :8080\nREST/JSON
+compose ..> docker : docker compose up\n(build, run)
+apiDll ..> pay : HTTPS :443\n(адаптер ще не підключено)
+apiDll ..> mail : HTTPS :443\n(зараз LoggingEmailSender)
+@enduml

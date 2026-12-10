@@ -1,0 +1,47 @@
+ticketwave-backend-api  | 13:35:10.680 info: TicketWave.Messaging.InMemoryEventBus[0] Subscribed SalesStatisticsHandler to SeatsReservedEvent
+ticketwave-backend-api  | 13:35:10.687 info: TicketWave.Messaging.InMemoryEventBus[0] Subscribed ReservationEmailHandler to SeatsReservedEvent
+ticketwave-backend-api  | 13:35:10.687 info: TicketWave.Messaging.InMemoryEventBus[0] Subscribed SeatMapReservedHandler to SeatsReservedEvent
+ticketwave-backend-api  | 13:35:10.687 info: TicketWave.Messaging.InMemoryEventBus[0] Subscribed SalesStatisticsCancelledHandler to ReservationCancelledEvent
+ticketwave-backend-api  | 13:35:10.687 info: TicketWave.Messaging.InMemoryEventBus[0] Subscribed SeatMapCancelledHandler to ReservationCancelledEvent
+ticketwave-backend-api  | 13:35:10.740 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://[::]:8080
+ticketwave-backend-api  | 13:35:10.742 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+ticketwave-backend-api  | 13:35:10.742 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Development
+ticketwave-backend-api  | 13:35:10.742 info: Microsoft.Hosting.Lifetime[0] Content root path: /app
+ticketwave-backend-api  | 14:13:03.525 info: Microsoft.AspNetCore.Hosting.Diagnostics[1] Request starting HTTP/1.1 POST http://localhost:8080/reservations - application/json 176
+ticketwave-backend-api  | 14:13:03.631 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0] Executing endpoint 'HTTP: POST /reservations'
+ticketwave-backend-api  | 14:13:03.677 info: TicketWave.Messaging.InMemoryEventBus[0] Published SeatsReservedEvent b9c11a7b-39ef-4efa-bbca-5391684b4515 [thread 67]
+ticketwave-backend-api  | 14:13:03.683 info: TicketWave.Messaging.EventDispatcher[0] ReservationEmailHandler <- SeatsReservedEvent b9c11a7b-39ef-4efa-bbca-5391684b4515 [thread 68]
+ticketwave-backend-api  | 14:13:03.683 info: TicketWave.Messaging.EventDispatcher[0] SeatMapReservedHandler <- SeatsReservedEvent b9c11a7b-39ef-4efa-bbca-5391684b4515 [thread 56]
+ticketwave-backend-api  | 14:13:03.684 info: TicketWave.Messaging.EventDispatcher[0] SalesStatisticsHandler <- SeatsReservedEvent b9c11a7b-39ef-4efa-bbca-5391684b4515 [thread 66]
+ticketwave-backend-api  | 14:13:03.685 info: Microsoft.AspNetCore.Http.Result.CreatedResult[1] Setting HTTP status code 201.
+ticketwave-backend-api  | 14:13:03.694 info: TicketWave.Infrastructure.ConsoleSeatNotifier[0] Seat map: concert 9c4e1a7b-2f3d-4e6a-8b1c-7d2e5f9a3c01, 2 seats -> Reserved
+ticketwave-backend-api  | 14:13:03.694 info: TicketWave.Infrastructure.LoggingEmailSender[0] Email to user 5b1d6c2e-9a3f-4e7b-8c1d-2f3a4b5c6d7e: Бронювання створено. Заброньовано місць: 2, сума 2400 грн, оплатіть до 14:23.
+ticketwave-backend-api  | 14:13:03.695 info: TicketWave.Infrastructure.InMemorySalesStatistics[0] Statistics: concert 9c4e1a7b-2f3d-4e6a-8b1c-7d2e5f9a3c01 reserved seats +2 -> 2
+ticketwave-backend-api  | 14:13:03.704 info: Microsoft.AspNetCore.Http.Result.CreatedResult[3] Writing value of type 'CreateReservationResult' as Json.
+ticketwave-backend-api  | 14:13:03.749 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1] Executed endpoint 'HTTP: POST /reservations'
+ticketwave-backend-api  | 14:13:03.752 info: Microsoft.AspNetCore.Hosting.Diagnostics[2] Request finished HTTP/1.1 POST http://localhost:8080/reservations - 201 - application/json;+charset=utf-8 226.6104ms
+ticketwave-backend-api  | 14:15:21.610 info: Microsoft.AspNetCore.Hosting.Diagnostics[1] Request starting HTTP/1.1 POST http://localhost:8080/reservations - application/json 176
+ticketwave-backend-api  | 14:15:21.611 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0] Executing endpoint 'HTTP: POST /reservations'
+ticketwave-backend-api  | 14:15:21.654 info: Microsoft.AspNetCore.Http.HttpResults.ProblemHttpResult[1] Setting HTTP status code 409.
+ticketwave-backend-api  | 14:15:21.718 info: Microsoft.AspNetCore.Http.HttpResults.ProblemHttpResult[3] Writing value of type 'ProblemDetails' as Json.
+ticketwave-backend-api  | 14:15:21.729 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1] Executed endpoint 'HTTP: POST /reservations'
+ticketwave-backend-api  | 14:15:21.729 info: Microsoft.AspNetCore.Hosting.Diagnostics[2] Request finished HTTP/1.1 POST http://localhost:8080/reservations - 409 - application/problem+json 119.9094ms
+ticketwave-backend-api  | 14:18:44.896 info: Microsoft.AspNetCore.Hosting.Diagnostics[1] Request starting HTTP/1.1 POST http://localhost:8080/reservations - application/json 176
+ticketwave-backend-api  | 14:18:44.896 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0] Executing endpoint 'HTTP: POST /reservations'
+ticketwave-backend-api  | 14:18:44.900 info: Microsoft.AspNetCore.Http.HttpResults.ProblemHttpResult[1] Setting HTTP status code 409.
+ticketwave-backend-api  | 14:18:44.901 info: Microsoft.AspNetCore.Http.HttpResults.ProblemHttpResult[3] Writing value of type 'ProblemDetails' as Json.
+ticketwave-backend-api  | 14:18:44.901 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1] Executed endpoint 'HTTP: POST /reservations'
+ticketwave-backend-api  | 14:18:44.901 info: Microsoft.AspNetCore.Hosting.Diagnostics[2] Request finished HTTP/1.1 POST http://localhost:8080/reservations - 409 - application/problem+json 4.7006ms
+ticketwave-backend-api  | 14:21:33.185 info: Microsoft.AspNetCore.Hosting.Diagnostics[1] Request starting HTTP/1.1 POST http://localhost:8080/reservations - application/json 176
+ticketwave-backend-api  | 14:21:33.185 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0] Executing endpoint 'HTTP: POST /reservations'
+ticketwave-backend-api  | 14:21:33.186 info: TicketWave.Messaging.InMemoryEventBus[0] Published SeatsReservedEvent 4cc03d1e-f388-4c6a-b0ff-3a016b7d3e57 [thread 58]
+ticketwave-backend-api  | 14:21:33.186 info: Microsoft.AspNetCore.Http.Result.CreatedResult[1] Setting HTTP status code 201.
+ticketwave-backend-api  | 14:21:33.186 info: Microsoft.AspNetCore.Http.Result.CreatedResult[3] Writing value of type 'CreateReservationResult' as Json.
+ticketwave-backend-api  | 14:21:33.187 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1] Executed endpoint 'HTTP: POST /reservations'
+ticketwave-backend-api  | 14:21:33.187 info: Microsoft.AspNetCore.Hosting.Diagnostics[2] Request finished HTTP/1.1 POST http://localhost:8080/reservations - 201 - application/json;+charset=utf-8 1.5282ms
+ticketwave-backend-api  | 14:21:33.189 info: TicketWave.Messaging.EventDispatcher[0] SeatMapReservedHandler <- SeatsReservedEvent 4cc03d1e-f388-4c6a-b0ff-3a016b7d3e57 [thread 57]
+ticketwave-backend-api  | 14:21:33.189 info: TicketWave.Messaging.EventDispatcher[0] SalesStatisticsHandler <- SeatsReservedEvent 4cc03d1e-f388-4c6a-b0ff-3a016b7d3e57 [thread 58]
+ticketwave-backend-api  | 14:21:33.189 info: TicketWave.Infrastructure.ConsoleSeatNotifier[0] Seat map: concert 9c4e1a7b-2f3d-4e6a-8b1c-7d2e5f9a3c01, 2 seats -> Reserved
+ticketwave-backend-api  | 14:21:33.194 info: TicketWave.Messaging.EventDispatcher[0] ReservationEmailHandler <- SeatsReservedEvent 4cc03d1e-f388-4c6a-b0ff-3a016b7d3e57 [thread 56]
+ticketwave-backend-api  | 14:21:33.196 info: TicketWave.Infrastructure.LoggingEmailSender[0] Email to user 5b1d6c2e-9a3f-4e7b-8c1d-2f3a4b5c6d7e: Бронювання створено. Заброньовано місць: 2, сума 2400 грн, оплатіть до 14:31.
+ticketwave-backend-api  | 14:21:33.196 info: TicketWave.Infrastructure.InMemorySalesStatistics[0] Statistics: concert 9c4e1a7b-2f3d-4e6a-8b1c-7d2e5f9a3c01 reserved seats +2 -> 4

@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://localhost:8080/reservations
+description: ""
+url: http://localhost:8080/reservations
+method: POST
+headers:
+  X-User-Id: 5b1d6c2e-9a3f-4e7b-8c1d-2f3a4b5c6d7e
+body:
+  type: json
+  content: "{\r
+
+    \  \"eventId\": \"9c4e1a7b-2f3d-4e6a-8b1c-7d2e5f9a3c01\",\r
+
+    \  \"seatIds\": [\"3f8a2c1d-6e4b-4a9f-b2d7-1c5e8f0a9b22\", \"7a1b9e3c-2d4f-4b8a-9c6e-0f1d2e3a4b55\"],\r
+
+    \  \"insurance\": false\r
+
+    }"
+order: 1000
